@@ -1,0 +1,69 @@
+[gd_scene load_steps=10 format=3 uid="uid://ev2ryo4milj7"]
+
+[ext_resource type="Script" uid="uid://cyo8cg8eq6dkt" path="res://Scenes/scripts/player.gd" id="1_vk57k"]
+
+[sub_resource type="Gradient" id="Gradient_qqy1o"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vk57k"]
+gradient = SubResource("Gradient_qqy1o")
+fill_to = Vector2(1, 0.5607477)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ffim"]
+size = Vector2(69, 71)
+
+[sub_resource type="MeshTexture" id="MeshTexture_vk57k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xfk5q"]
+size = Vector2(1151.75, 56.8125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7p6j4"]
+size = Vector2(1136.5, 55.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6444e"]
+size = Vector2(60, 644.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_evi0p"]
+size = Vector2(65.5, 651.625)
+
+[node name="Level1" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(207, 98)
+script = ExtResource("1_vk57k")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+position = Vector2(615, 455)
+texture = SubResource("GradientTexture2D_vk57k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(618.5, 450.5)
+shape = SubResource("RectangleShape2D_8ffim")
+disabled = true
+debug_color = Color(0.51668483, 0.5025531, 0.75096554, 0.41960785)
+
+[node name="Environment" type="Node2D" parent="."]
+position = Vector2(129, 22)
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment"]
+position = Vector2(582.304, 318)
+scale = Vector2(17.4905, 9.453125)
+texture = SubResource("MeshTexture_vk57k")
+
+[node name="Walls" type="StaticBody2D" parent="Environment"]
+position = Vector2(-51, 195)
+
+[node name="high wall" type="CollisionShape2D" parent="Environment/Walls"]
+position = Vector2(495, -188)
+shape = SubResource("RectangleShape2D_xfk5q")
+
+[node name="low wall" type="CollisionShape2D" parent="Environment/Walls"]
+position = Vector2(490, 408)
+shape = SubResource("RectangleShape2D_7p6j4")
+
+[node name="left wall" type="CollisionShape2D" parent="Environment/Walls"]
+position = Vector2(-40, 108.875)
+shape = SubResource("RectangleShape2D_6444e")
+
+[node name="right wall" type="CollisionShape2D" parent="Environment/Walls"]
+position = Vector2(1044, 112.8125)
+shape = SubResource("RectangleShape2D_evi0p")
